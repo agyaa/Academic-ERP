@@ -1,0 +1,43 @@
+# =====================================================================
+# Academic ERP backend configuration.
+# NO secrets are stored in this file.  Secrets come from environment
+# variables (see README.md, "Environment variables").
+# =====================================================================
+server:
+  port: 8080
+
+spring:
+  application:
+    name: academic-erp-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/academic_erp
+    username: erp_user
+    password: ${DB_PASSWORD}            # required - no default on purpose
+
+  jpa:
+    open-in-view: false                 # do not keep the DB session open while rendering JSON
+    hibernate:
+      ddl-auto: validate                # the SQL scripts own the schema; Hibernate only CHECKS it
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}          # required - from Google Cloud Console
+            client-secret: ${GOOGLE_CLIENT_SECRET}  # required - from Google Cloud Console
+            scope: openid,profile,email
+            # Spring builds the redirect URI as {baseUrl}/login/oauth2/code/google
+            # => http://localhost:8080/login/oauth2/code/google
+
+# Our own settings (read with @Value in SecurityConfig)
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+
+logging:
+  level:
+    com.esd.academicerp: INFO
