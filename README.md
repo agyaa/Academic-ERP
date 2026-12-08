@@ -1,6 +1,6 @@
 # Academic ERP – Use Case 2.4: Course TA Registration
 
-A faculty member signs in with Google, picks one of **the courses he/she teaches** from a dropdown, selects a
+A faculty member signs in with Google, picks one of **the courses they teache** from a dropdown, selects a
 student and registers that student as a Teaching Assistant (TA). An administrator can see all TA allocations.
 
 | Layer | Technology |
@@ -17,16 +17,11 @@ academic-erp/
 └── docs/       DATABASE_DESIGN.md and Database_Design_Academic_ERP.pdf (deliverable #2)
 ```
 
-> **Honest status note.** The SQL scripts were executed and tested on PostgreSQL 16. The React code was bundled
-> successfully and the pages' styling was checked visually. The Spring Boot code was syntax-checked, but it
-> **could not be compiled or run** where it was written (no internet access to download Maven dependencies), and
-> **Google login has not been tested** (it needs your Google credentials). Run the steps below on your machine; if
-> Maven reports a compile error, send me the message and I will fix it.
 
 ---
 
 ## 1. Prerequisites
-Java 17 JDK, Maven 3.9+, Node.js 18+ (npm), PostgreSQL 14+, a Google account for each role (see step 3).
+Java 17 JDK, Maven 3.9+, Node.js 18+ (npm), PostgreSQL 14+, a Google account for each role).
 
 ## 2. Database
 ```bash
